@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font (Poppins) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <meta name="author" content="Marufa Khatun" />
+
+  <style>
+    :root {
+      --accent: #0ea5e9;
+    }
+
+    /* blue-400-ish */
+
+    html,
+    body {
+      font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Marquee: duplicate content inside .marquee-track to make seamless loop */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      animation: marquee 16s linear infinite;
+    }
+
+    /* Prevent rounded-breaking on transform by applying transform-origin and preserving border-radius */
+    .card-safe {
+      will-change: transform;
+      transform-origin: center;
+      backface-visibility: hidden;
+    }
+
+    /* subtle focus outline for accessibility */
+    .focus-ring:focus {
+      outline: 3px solid rgba(14, 165, 233, 0.18);
+      outline-offset: 4px;
+    }
+
+    /* animated progress bars */
+    .progress-bar-anim {
+      transition: width 1.6s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    /* small helper to limit marquee on small screens */
+    @media (max-width: 640px) {
+      .marquee-track {
+        animation-duration: 22s;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-4 left-0 right-0 mx-auto max-w-6xl px-6 z-50">
+    <div
+      class="backdrop-blur bg-white/60 dark:bg-gray-700/60 rounded-xl shadow-md flex items-center justify-between py-4 px-7">
+      <a href="#" class="flex items-center gap-3">
+        <span class="font-semibold text-lg text-black">Marufa Khatun</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-6 text-sm font-medium text-white">
+        <li><a href="#home" class="hover:text-sky-500">Home</a></li>
+        <li><a href="#about" class="hover:text-sky-500">About</a></li>
+        <li><a href="#skills" class="hover:text-sky-500">Skills</a></li>
+        <li><a href="#projects" class="hover:text-sky-500">Projects</a></li>
+        <li><a href="#education" class="hover:text-sky-500">Education</a></li>
+        <li><a href="#contact" class="hover:text-sky-500">Contact</a></li>
+      </ul>
+
+      <div class="hidden md:block">
+        <a href="cv.pdf"
+          class="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow">
+          Resume</a>
+      </div>
+
+      <!-- mobile menu button (simple) -->
+      <div class="md:hidden">
+        <button id="mobileBtn" class="p-2 rounded-lg focus-ring">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="pt-28 pb-14">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
+          Hi, I'm <span class="text-sky-500">Marufa Khatun</span><br>
+        </h1>
+        <p class="text-3xl pt-5">Front-End Developer</p>
+        <p class="mt-4 text-lg text-gray-600 max-w-xl">
+          I build modern, fast & responsive web interfaces with clean UI and subtle animations.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-4">
+          <a href="cv.pdf"
+            class="inline-block bg-transparent border border-sky-500 text-sky-500 px-5 py-2 rounded-lg font-medium hover:bg-sky-500 hover:text-white transition">Download
+            Resume</a>
+          <a href="#contact"
+            class="inline-block bg-sky-500 text-white px-5 py-2 rounded-lg font-medium hover:bg-sky-600 transition">Hire
+            Me</a>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <img src="./asset/81129016-505d-4520-9e16-4283ad4e9668.jpeg" alt="Mahi profile"
+          class="w-72 md:w-96 rounded-full shadow-2xl border-4 border-sky-400 object-cover">
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-16 bg-gray-50 mt-20">
+    <div class="max-w-3xl mx-auto px-6">
+      <!-- Horizontal Line -->
+      <!-- <div class="w-32 mx-auto border-t-4 border-sky-500 mb-6 rounded-full"></div> -->
+
+      <h2 class="text-3xl md:text-4xl font-semibold text-center text-gray-800 mb-8">About Me</h2>
+
+      <div
+        class="bg-white border border-gray-200 rounded-1xl shadow-2xl hover:bg-gray-200 rounded-tl-[60px] rounded-br-[60px] px-12 py-10">
+        <p class="text-gray-700 leading-relaxed text-lg">
+          I'm a dedicated junior web developer with a strong passion for crafting modern, responsive websites using
+          JavaScript, React, and Tailwind CSS.
+          I thrive on continuous learning and staying updated with the latest web technologies to create dynamic and
+          engaging user experiences.
+          My fascination with the blend of creativity, logic, and problem-solving drives my commitment to building
+          impactful digital solutions.
+          Beyond coding, I enjoy exploring new ideas, reading, and staying active to keep a balanced lifestyle.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS (marquee cards) -->
+  <section id="skills" class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="w-32 mx-auto border-t-4 border-sky-500 mb-8 rounded-full"></div>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-8">My Skills</h2>
+
+      <!-- marquee viewport -->
+      <div class="overflow-hidden">
+        <!-- track duplicated content width: we will put two identical groups and animate translateX -50% -->
+        <div class="flex marquee-track">
+          <!-- group START -->
+          <div class="flex gap-6 whitespace-nowrap pr-8">
+            <!-- card -->
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"
+                class="w-16 mb-4">
+              <h3 class="font-semibold text-lg">HTML</h3>
+              <p class="text-sky-500 font-medium mt-2">95%</p>
+            </article>
+
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"
+                class="w-16 mb-4">
+              <h3 class="font-semibold text-lg">CSS / Tailwind</h3>
+              <p class="text-sky-500 font-medium mt-2">90%</p>
+            </article>
+
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS"
+                class="w-16 mb-4">
+              <h3 class="font-semibold text-lg">JavaScript</h3>
+              <p class="text-yellow-500 font-medium mt-2">80%</p>
+            </article>
+
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"
+                class="w-16 mb-4">
+              <h3 class="font-semibold text-lg">React</h3>
+              <p class="text-sky-500 font-medium mt-2">75%</p>
+            </article>
+
+            <!-- DaisyUI-like card (but simple Tailwind) -->
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub"
+                class="w-16 h-16 rounded-full mb-3 object-cover">
+              <h3 class="font-semibold text-lg">GitHub</h3>
+              <p class="text-gray-500 mt-1">Active Developer</p>
+              <div class="mt-3">
+                <a href="#"
+                  class="inline-flex items-center gap-2 px-3 py-1 text-sm rounded-full bg-sky-50 text-sky-600 border border-sky-100">Visit</a>
+              </div>
+            </article>
+          </div>
+          <!-- group END -->
+
+          <!-- duplicate group for seamless scroll -->
+          <div class="flex gap-6 whitespace-nowrap pl-8">
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"
+                class="w-16 mb-4">
+              <h3 class="font-semibold text-lg">HTML</h3>
+              <p class="text-sky-500 font-medium mt-2">95%</p>
+            </article>
+
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"
+                class="w-16 mb-4">
+              <h3 class="font-semibold text-lg">CSS / Tailwind</h3>
+              <p class="text-sky-500 font-medium mt-2">90%</p>
+            </article>
+
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS"
+                class="w-16 mb-4">
+              <h3 class="font-semibold text-lg">JavaScript</h3>
+              <p class="text-yellow-500 font-medium mt-2">80%</p>
+            </article>
+
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"
+                class="w-16 mb-4">
+              <h3 class="font-semibold text-lg">React</h3>
+              <p class="text-sky-500 font-medium mt-2">75%</p>
+            </article>
+
+            <article
+              class="card-safe min-w-[250px] w-64 bg-white border border-gray-200 rounded-2xl shadow p-5 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105">
+              <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub"
+                class="w-16 h-16 rounded-full mb-3 object-cover">
+              <h3 class="font-semibold text-lg">GitHub</h3>
+              <p class="text-gray-500 mt-1">Active Developer</p>
+              <div class="mt-3">
+                <a href="#"
+                  class="inline-flex items-center gap-2 px-3 py-1 text-sm rounded-full bg-sky-50 text-sky-600 border border-sky-100">Visit</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="py-16 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-6">
+
+      <div class="w-32 mx-auto border-t-4 border-sky-500 mb-6 rounded-full"></div>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+        Educational Qualification
+      </h2>
+
+      <!-- 3 Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Card 1 -->
+        <div
+          class="bg-white border border-gray-200 rounded-2xl shadow p-6 transition transform duration-300 hover:shadow-xl hover:-translate-y-2">
+          <h3 class="text-xl font-semibold text-sky-600 mb-2">Diploma in Engineering (CST)</h3>
+          <p class="text-gray-700 mb-4">Rangpur Polytechnic Institute, Rangpur</p>
+
+          <div class="space-y-2 text-gray-700">
+            <p><span class="font-semibold text-sky-500">Session:</span> 2021–22</p>
+            <p><span class="font-semibold text-sky-500">Semester:</span> 8th</p>
+            <p><span class="font-semibold text-sky-500">CGPA:</span> 3.79</p>
+          </div>
+
+          <p class="mt-4 text-gray-600">
+            Focused on mastering core technical skills to become a professional web developer.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div
+          class="bg-white border border-gray-200 rounded-2xl shadow p-6 transition transform duration-300 hover:shadow-xl hover:-translate-y-2">
+          <h3 class="text-xl font-semibold text-sky-600 mb-2">Secondary School Certificate (SSC)</h3>
+          <p class="text-gray-700 mb-4">Boirati Girls High School, Mithapukur, Rangpur</p>
+
+          <div class="space-y-2 text-gray-700">
+            <p><span class="font-semibold text-sky-500">GPA:</span> 4.89</p>
+          </div>
+
+          <p class="mt-4 text-gray-600">
+            Built a strong foundation in science and analytical problem-solving.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div
+          class="bg-white border border-gray-200 rounded-2xl shadow p-6 transition transform duration-300 hover:shadow-xl hover:-translate-y-2">
+          <h3 class="text-xl font-semibold text-sky-600 mb-2">Industrial Attachment</h3>
+          <p class="text-gray-700 mb-4">Bdcalling Academy under Betopia Group, Dhaka</p>
+
+          <div class="space-y-2 text-gray-700">
+            <p><span class="font-semibold text-sky-500">Duration:</span> 3 months</p>
+          </div>
+
+          <p class="mt-4 text-gray-600">
+            Gained practical experience in real-world project collaboration and client communication.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- PROJECTS (sample) -->
+  <section id="projects" class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">My Projects</h2>
+
+      <div class="grid md:grid-cols-3  gap-8">
+        <div class="bg-white border border-gray-200 rounded-2xl hover:bg-gray-200 shadow p-5">
+          <img src="./asset/restaurant.png" alt="project"
+            class="rounded-xl mb-4 w-full object-cover">
+          <h3 class="text-xl font-semibold">Project One</h3>
+          <p class="text-gray-600 mt-2">Modern UI website using HTML, CSS, JS.</p>
+          <div class="mt-4 flex gap-3">
+            <a href="https://marufa450.github.io/Resturent-project/" class="px-4 py-2 bg-sky-500 text-white rounded-lg">Live</a>
+            <a href="https://github.com/Marufa450/Resturent-project" class="px-4 py-2 border border-sky-200 rounded-lg">Code</a>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 hover:bg-gray-200 rounded-2xl shadow p-5">
+          <img src="./asset/beauty.png" alt="project"
+            class="rounded-xl mb-4 w-full object-cover">
+          <h3 class="text-xl font-semibold">Project Two</h3>
+          <p class="text-gray-600 mt-2">Responsive business landing page.</p>
+          <div class="mt-4 flex gap-3">
+            <a href="https://marufa450.github.io/Beauty-center-project/" class="px-4 py-2 bg-sky-500 text-white rounded-lg">Live</a>
+            <a href="https://github.com/Marufa450/Beauty-center-project" class="px-4 py-2 border border-sky-200 rounded-lg">Code</a>
+          </div>
+        </div>
+
+        <div class="bg-white border hover:bg-gray-200 border-gray-200 rounded-2xl shadow p-5">
+          <img src="./asset/portfolio.png" alt="project"
+            class="rounded-xl mb-4 w-full object-cover">
+          <h3 class="text-xl font-semibold">Project Three</h3>
+          <p class="text-gray-600 mt-2">Animated portfolio UI in Tailwind.</p>
+          <div class="mt-4 flex gap-3">
+            <a href="https://marufa450.github.io/portfolio-project/" class="px-4 py-2 bg-sky-500 text-white rounded-lg">Live</a>
+            <a href="https://github.com/Marufa450/portfolio-project" class="px-4 py-2 border border-sky-200 rounded-lg">Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (centered form) -->
+  <section id="contact" class="py-16 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Contact Me</h2>
+      <p class="text-center text-gray-600 mb-6">Feel free to reach out anytime — I usually reply within 24–48 hours.</p>
+
+      <div class="bg-white border border-gray-300 rounded-2xl shadow p-8">
+        <form class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">First name</label>
+              <input type="text" required class="w-full border border-gray-300 rounded-lg p-3 focus-ring" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Last name</label>
+              <input type="text" required class="w-full border border-gray-300 rounded-lg p-3 focus-ring" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input type="email" required class="w-full border border-gray-300 rounded-lg p-3 focus-ring" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Phone number</label>
+              <input type="tel" class="w-full border border-gray-300 rounded-lg p-3 focus-ring" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Choose a topic</label>
+            <select class="w-full border border-gray-300 rounded-lg p-3 focus-ring">
+              <option value="">Select one...</option>
+              <option>Project Inquiry</option>
+              <option>Collaboration</option>
+              <option>Support</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+            <textarea rows="5" class="w-full border border-gray-300 rounded-lg p-3 focus-ring"
+              placeholder="Type your message..."></textarea>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input id="terms" type="checkbox" class="h-4 w-4 text-sky-600 rounded border-gray-300" />
+            <label for="terms" class="text-sm text-gray-600">I accept the terms</label>
+          </div>
+
+          <div>
+            <button type="submit"
+              class="w-full bg-sky-500 hover:bg-sky-600 text-white py-3 rounded-lg font-semibold transition">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-100 py-10">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <!-- full horizontal line over name -->
+      <div class="mx-auto w-48 border-t-4 border-sky-500 mb-6 rounded-full"></div>
+
+      <h1 class="text-3xl font-semibold text-black mb-4">MARUFA KHATUN</h1>
+
+      <div class="flex items-center justify-center gap-6 mb-4 text-2xl">
+        <a href="#" class="text-blue-600 hover:text-blue-400 transition transform hover:scale-110"><i
+            class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="text-sky-600 hover:text-sky-400 transition transform hover:scale-110"><i
+            class="fa-brands fa-linkedin"></i></a>
+        <a href="#" class="text-pink-500 hover:text-pink-400 transition transform hover:scale-110"><i
+            class="fa-brands fa-square-instagram"></i></a>
+        <a href="#" class="text-gray-800 hover:text-gray-600 transition transform hover:scale-110"><i
+            class="fa-brands fa-github"></i></a>
+      </div>
+
+      <p class="text-gray-600 text-sm">Copyright © 2025 - All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- small script to toggle mobile (optional) -->
+  <script>
+    const mobileBtn = document.getElementById('mobileBtn');
+    let open = false;
+    mobileBtn?.addEventListener('click', () => {
+      // simple toggle to show nav items on mobile (you can implement a menu)
+      alert('Mobile menu toggle — implement your mobile menu here.');
+    });
+
+    // pause marquee on hover
+    document.querySelectorAll('.marquee-track').forEach(track => {
+      track.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+      track.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+    });
+  </script>
+</body>
+
+</html>
